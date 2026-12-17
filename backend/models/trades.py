@@ -410,11 +410,11 @@ CATALOGUE: list[Trade] = [
             "It also argued the listed companies were extremely expensive (some at hundreds of times earnings), so even without the allegations prices had far to fall.",
             "The report landed days before Adani Enterprises' ₹20,000 crore follow-on share sale (FPO) - a moment of maximum attention.",
         ),
-        how_it_paid="Adani shares fell sharply; the FPO was fully subscribed but withdrawn on 1 February, and Adani Enterprises fell about 70% from the report to late February before recovering when GQG Partners invested $1.87 billion in March.",
+        how_it_paid="Adani shares fell sharply; the FPO was fully subscribed but withdrawn on 1 February, and Adani Enterprises touched ₹1,017 on 3 February - about 70% below its pre-report price - rebounded, slid again in late February, then recovered when GQG Partners invested $1.87 billion in March.",
         other_side="Adani Group shareholders - and later, the group itself argued that regulators cleared it of the main allegations.",
         lesson="Activist shorts depend on catalysts and access: the market moved enormously but the short seller captured little of it, and the allegations remained contested.",
         events=(("2023-01-24", "Hindenburg publishes its report"), ("2023-01-27", "Adani Enterprises' FPO opens"),
-                ("2023-02-01", "FPO withdrawn"), ("2023-02-27", "Adani Enterprises' low after the report"),
+                ("2023-02-01", "FPO withdrawn"), ("2023-02-03", "Adani Enterprises touches ₹1,017 intraday"),
                 ("2023-03-02", "GQG Partners invests $1.87 billion")),
     ),
 ]

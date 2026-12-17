@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Options desk · Alphafunds</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/app.css">
+<script src="/assets/vendor/chart.umd.min.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="page-head">
+    <div>
+      <h1>Options &amp; Volatility desk</h1>
+      <div class="sub">Options are insurance - and like an insurer, the seller earns a premium for carrying the risk. <span class="sim-banner" id="simNote"></span></div>
+    </div>
+    <div id="marketSeg"></div>
+  </div>
+
+  <section class="explainer">
+    <h2>How this desk makes money</h2>
+    <p>A <b>put option</b> pays out if a market falls below a set price (the strike) - insurance against a crash. A <b>call</b> pays if it rises.
+      Pension funds, banks and nervous investors buy this insurance and are willing to <b>overpay</b> for it a little: the volatility priced into options
+      ("implied", measured by VIX for the S&P 500 and India VIX for the NIFTY 50) is usually higher than the volatility that then actually happens.
+      That gap - the <b>variance risk premium</b> - is what a volatility seller earns.</p>
+    <div class="steps">
+      <div class="step"><b>Sell insurance</b>Sell 1-month options, collect the premium; most months the market moves less than the price implied, and the seller keeps the difference.</div>
+      <div class="step"><b>Hedge the direction</b>"Delta-hedging" - trading the index every day to offset the options' sensitivity to its moves - leaves a pure bet on volatility.</div>
+      <div class="step"><b>Survive the crash</b>In a crash the seller pays out many months of premium at once (Oct 2008, Feb 2018, Mar 2020). The desk buys cheaper, far out-of-the-money puts as its own insurance and keeps positions small.</div>
+    </div>
+  </section>
+
+  <div class="kpis mt" id="kpis"></div>
+
+  <div class="grid cols-12-8 mt">
+    <section class="card">
+      <div class="card-head"><div><h2>Implied vs realised volatility</h2><div class="hint" id="volHint"></div></div></div>
+      <div id="volLegend"></div>
+      <div class="chart-box mt" style="height:300px"><canvas id="volChart" aria-label="Implied vs realised volatility"></canvas></div>
+      <div class="chart-note">Implied = what options priced in (the volatility index). "Then realised" = the volatility that actually happened over the next month - when it's below implied, option sellers won.</div>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><h2>What options say about the next month</h2><div class="hint">Option-implied chance of a big move vs how often it happened</div></div></div>
+      <div id="probs"></div>
+    </section>
+  </div>
+
+  <section class="card mt">
+    <div class="card-head"><div><h2>The premium, year by year</h2><div class="hint">Average implied minus then-realised volatility (volatility points) - positive = sellers earned it</div></div></div>
+    <div class="chart-box" style="height:220px"><canvas id="vrpChart" aria-label="Variance risk premium by year"></canvas></div>
+  </section>
+
+  <div class="section-title"><h2>Three classic volatility trades, tested</h2><span class="sub" id="stratHint"></span></div>
+  <section class="card flush">
+    <div id="stratTable"></div>
+    <div class="table-foot muted small">Profit per $1 of index exposure (notional) each month: sell or buy at that day's implied volatility (at-the-money ≈ 92% of the volatility index; 10% out-of-the-money puts
+      priced 25% richer - the "skew"), hold to expiry. Real option prices and bid/ask costs differ; this shows the shape of each trade: many small wins and rare large losses, or the reverse.</div>
+  </section>
+  <section class="card mt">
+    <div class="card-head"><div><h2>Cumulative profit per $1 of notional</h2><div class="hint">Watch the cliffs: that's where volatility sellers get paid back</div></div><div id="stratSeg"></div></div>
+    <div id="cumLegend"></div>
+    <div class="chart-box mt" style="height:280px"><canvas id="cumChart" aria-label="Cumulative profit of volatility trades"></canvas></div>
+  </section>
+
+  <div class="section-title" id="lab"><h2>Option lab</h2><span class="sub">Price any option strategy with Black-Scholes, see its Greeks and payoff</span></div>
+  <section class="card">
+    <div class="controls" id="labInputs"></div>
+    <div class="table-wrap mt"><table class="data editor payoff-legs" id="legs"></table></div>
+    <div class="row mt"><button class="btn sm" id="addLeg" type="button">+ Add leg</button></div>
+    <div class="grid cols-12-8 mt">
+      <div>
+        <div id="payoffLegend"></div>
+        <div class="chart-box mt" style="height:300px"><canvas id="payoffChart" aria-label="Payoff diagram"></canvas></div>
+      </div>
+      <div id="labOut"></div>
+    </div>
+  </section>
+
+  <details class="explain mt">
+    <summary>The Greeks in one minute</summary>
+    <p><b>Delta</b> - how much the position gains if the market rises 1 point (a call's delta is between 0 and 1). <b>Gamma</b> - how fast delta changes; short options have negative
+      gamma, which is why hedging them loses money when markets jump. <b>Vega</b> - profit if implied volatility rises 1 point; sellers are short vega. <b>Theta</b> - the daily
+      time decay; sellers earn it, buyers pay it. A delta-hedged option seller is short gamma and long theta: paid a little every quiet day, hurt on wild days.</p>
+    <p>Black-Scholes assumes constant volatility and normally distributed log-returns - real markets have fatter tails, which is why far out-of-the-money puts cost more than the formula with one volatility suggests.</p>
+  </details>
+</main>
+<script type="module" src="/assets/js/pages/options.js"></script>
+</body>
+</html>

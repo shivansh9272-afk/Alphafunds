@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playbook · Alphafunds</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="page-head">
+    <div>
+      <h1>The hedge fund playbook</h1>
+      <div class="sub">How a hedge fund is built, how it predicts, how it makes money - and how it avoids blowing up.</div>
+    </div>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#what">What it is</a><a href="#structure">The structure</a><a href="#money">Where the money comes from</a>
+    <a href="#fees">The fees</a><a href="#predict">Prediction = probabilities</a><a href="#desks">The desks</a>
+    <a href="#risk">Risk management</a><a href="#limits">Pitfalls & this site's limits</a><a href="#glossary">Glossary</a>
+  </nav>
+
+  <article class="prose">
+    <h2 id="what">What a hedge fund is</h2>
+    <p>A hedge fund is a private investment pool run by a professional manager who may <b>sell short</b>, use <b>leverage</b> (borrowed money or
+      derivatives) and trade almost anything - stocks, bonds, currencies, commodities, options. A mutual fund mostly buys and holds and is judged
+      against an index; a hedge fund aims for <b>absolute returns</b>: profits in rising and falling markets, with returns that don't simply track the market.</p>
+    <p>Because they are riskier and less regulated, hedge funds are open only to wealthy or institutional investors (in the US, "accredited investors";
+      in India they run as SEBI-registered Category III Alternative Investment Funds, normally with a minimum investment of ₹1 crore). Investors often
+      can only withdraw quarterly, with notice - which lets the fund hold positions through bad patches.</p>
+    <p>The name comes from the first such fund (Alfred Winslow Jones, 1949), which bought stocks it liked and shorted ones it didn't, so it was "hedged" against the market.</p>
+
+    <h2 id="structure">The structure</h2>
+    <div class="org">
+      <div class="box"><b>Investors (limited partners)</b>Pension funds, endowments, family offices, wealthy individuals. Put in the capital, take the risk, pay the fees.</div>
+      <div class="box center"><b>The fund</b>A legal vehicle (often a limited partnership; an onshore and an offshore "feeder" may invest through one "master" fund) that holds the positions.</div>
+      <div class="box"><b>Investment manager (general partner)</b>The firm that runs the money: portfolio managers, analysts, quants, traders, risk managers. Earns the fees.</div>
+      <div class="box"><b>Prime broker</b>A big bank that lends the fund cash and shares (to short), holds its assets, clears its trades - and can demand more collateral (a "margin call").</div>
+      <div class="box"><b>Administrator & auditor</b>Independently calculate the fund's value (NAV) every month and check the books, so investors don't rely on the manager's word.</div>
+      <div class="box"><b>Markets & counterparties</b>Exchanges, other banks and dealers on the other side of every trade, swap and option.</div>
+    </div>
+    <p>Inside the manager, large "multi-strategy" firms run many independent teams ("pods") - exactly like the four desks here. Each pod gets a risk budget,
+      a central risk team watches the combined positions, and capital moves toward teams that perform and away from those that don't.</p>
+
+    <h2 id="money">Where the money comes from</h2>
+    <div class="formula">Fund return = cash rate + beta × market return + alpha − costs − fees</div>
+    <ul>
+      <li><b>Cash.</b> The investors' capital sits in Treasury bills (or is collateral earning interest); a short sale also raises cash. A market-neutral fund earns the T-bill rate before it does anything clever.</li>
+      <li><b>Beta</b> - the market's return, scaled by how much market exposure the fund keeps. Cheap to get elsewhere (an index fund), so investors don't want to pay hedge-fund fees for it. This site's desks try to keep beta near zero.</li>
+      <li><b>Alpha</b> - the return left after cash and beta. It comes from: being paid for bearing a risk others want to avoid (selling insurance, providing liquidity, holding unpopular trades);
+        others' behaviour (momentum, overreaction); structural flows (forced sellers, index changes, hedging needs); and genuine information or analysis.</li>
+      <li><b>Leverage</b> - small, steady alpha (2-5% a year) is multiplied by running bigger positions than the capital. It multiplies the losses too.</li>
+    </ul>
+    <p>The <a class="link" href="/">Fund page</a> shows all of this on the model fund: a waterfall from cash and each desk's profit, minus fees, to what investors keep.</p>
+
+    <h2 id="fees">The fees ("2 and 20")</h2>
+    <p>The classic deal: a <b>management fee</b> of about 2% of assets a year (paid regardless of performance - it covers salaries, data and systems) plus a
+      <b>performance fee</b> of about 20% of profits. Investors are protected by a <b>high-water mark</b>: after a loss, no performance fee is charged until the fund is
+      back above its previous peak. Some funds charge it only above a <b>hurdle</b> (e.g. the T-bill rate). Today many funds charge less (e.g. 1.5 and 15);
+      the biggest multi-strategy firms pass their costs through to investors instead of a fixed fee.</p>
+    <section class="card" style="margin:12px 0">
+      <h3 style="margin-top:0">Fee calculator</h3>
+      <div class="controls" id="feeInputs"></div>
+      <div class="kv mt" id="feeOut"></div>
+    </section>
+
+    <h2 id="predict">Prediction means probabilities</h2>
+    <p>No fund knows tomorrow's prices. What a good model produces is a small, consistent <b>tilt in the odds</b>: its rankings are slightly better than random,
+      measured by the <b>information coefficient</b> (IC) - the correlation between predicted and actual returns. An IC of 0.05 sounds tiny; it is like a coin
+      that lands on the right side about 51.6% of the time. The money is made by betting on that tilt many times, in small, independent bets.</p>
+    <div class="formula">Information ratio ≈ IC × √(number of independent bets a year)</div>
+    <p>This is Grinold's "fundamental law of active management": skill × breadth. A small edge applied to hundreds of stocks every month beats a big edge used once a year.
+      The information ratio is alpha divided by its volatility - a hedge fund's Sharpe ratio, roughly.</p>
+    <section class="card" style="margin:12px 0">
+      <h3 style="margin-top:0">Fundamental-law calculator</h3>
+      <div class="controls" id="flInputs"></div>
+      <div class="kv mt" id="flOut"></div>
+    </section>
+    <p>Forecasts are then turned into positions with the rest of the toolkit used on this site: scenarios with probabilities (the oil lab), distributions rather than
+      single numbers (Monte Carlo), regime models (is the market calm or in crisis?), and option prices, which are themselves the market's probability estimates.
+      A disciplined fund also keeps a <b>forecast record</b> and checks that its 70% calls come true about 70% of the time.</p>
+
+    <h2 id="desks">The desks on this site</h2>
+    <div class="desk-cards">
+      <a class="card desk-card" href="/macro.html"><h3>Macro &amp; Commodities</h3><div class="muted small">Directional and relative-value bets on big forces - oil shocks, wars, rates, currencies.
+        <b>Wins</b> when its scenarios are better calibrated than the market's. <b>Loses</b> when a crowded macro view reverses fast.</div></a>
+      <a class="card desk-card" href="/equity.html"><h3>Long/Short Equity</h3><div class="muted small">Factor-ranked longs vs shorts, market-neutral.
+        <b>Wins</b> when its factors keep working. <b>Loses</b> in factor crashes and short squeezes.</div></a>
+      <a class="card desk-card" href="/quant.html"><h3>Quant: pairs + trends</h3><div class="muted small">Statistical arbitrage on twin stocks and trend following on 20 markets.
+        <b>Wins</b> on mean reversion and long trends (incl. crashes). <b>Loses</b> when relationships break or markets chop sideways.</div></a>
+      <a class="card desk-card" href="/options.html"><h3>Options &amp; Volatility</h3><div class="muted small">Sells overpriced insurance and hedges it.
+        <b>Wins</b> most months. <b>Loses</b> big in sudden crashes - unless sized small and protected.</div></a>
+    </div>
+
+    <h2 id="risk">Risk management: how funds stay alive</h2>
+    <ul>
+      <li><b>Exposure limits.</b> Gross exposure (longs + shorts) and net exposure (longs − shorts) as % of capital; limits per position, sector, country and factor.</li>
+      <li><b>Value-at-risk and expected shortfall.</b> "In 99% of days we lose less than X" - and the average loss in the remaining 1%. Useful, but blind to events bigger than history.</li>
+      <li><b>Stress tests.</b> Re-run 2008, 2020, the 1998 rouble default, an oil spike; ask what the book loses. The Fund page does this for famous months.</li>
+      <li><b>Drawdown rules.</b> Multi-strategy firms often cut a team's capital after a loss of around 5% and close the team at around 7.5% - small losses are allowed, large ones are not.</li>
+      <li><b>Liquidity and leverage.</b> Never hold positions that take longer to sell than investors can take to withdraw; keep spare collateral for margin calls.
+        Long-Term Capital Management (1998) and Archegos (2021) collapsed from leverage plus crowded, illiquid positions.</li>
+      <li><b>Diversification.</b> Desks whose returns are unrelated rarely lose together - the correlation table on the Fund page is the reason multi-strategy funds exist.</li>
+    </ul>
+
+    <h2 id="limits">Pitfalls - and what this site can and can't tell you</h2>
+    <ul>
+      <li><b>Overfitting.</b> Try enough rules on the same history and some will look brilliant by luck. Walk-forward tests (like the pairs backtest), simple rules and out-of-sample checks are the defence.</li>
+      <li><b>Look-ahead bias.</b> Using information you wouldn't have had at the time. Every signal here uses only past prices, applied the next period.</li>
+      <li><b>Survivorship bias.</b> The stock lists are today's large companies; failed companies are missing, which flatters the past (most of all for long-only portfolios).</li>
+      <li><b>Costs and capacity.</b> Simple cost assumptions are used (a few basis points per trade, borrow fees on shorts). A strategy that works with $10 million may not work with $10 billion.</li>
+      <li><b>Approximations.</b> Option backtests price options from the volatility index (VIX / India VIX), not from real option quotes; indices are price returns without dividends;
+        the Indian books ignore the cost of hedging the rupee; there are no taxes.</li>
+      <li><b>The past is one path.</b> Regimes change: rates, regulation (India's windfall tax), market structure. Treat every number as evidence, not a promise.</li>
+    </ul>
+    <p class="disclaimer">Alphafunds is an educational model. Nothing here is investment advice or a recommendation to buy or sell anything.</p>
+
+    <h2 id="glossary">Glossary</h2>
+    <dl class="glossary">
+      <dt>Alpha</dt><dd>Return not explained by the market (or other common factors); the skill part.</dd>
+      <dt>Beta</dt><dd>Sensitivity to a driver: a beta of 1.2 to the S&amp;P 500 means +1.2% for every +1% in the index, on average. "Oil beta" is the same idea for crude oil.</dd>
+      <dt>Short selling</dt><dd>Borrowing shares, selling them, and buying them back later (hopefully cheaper) to return them. Costs a borrow fee; losses are unlimited if the price rises.</dd>
+      <dt>Gross / net exposure</dt><dd>Gross = longs + shorts (how much is at work); net = longs − shorts (how much market direction is left).</dd>
+      <dt>Leverage</dt><dd>Positions larger than the capital, financed by borrowing or derivatives.</dd>
+      <dt>Sharpe ratio</dt><dd>Return above cash divided by volatility. Above 1 is very good over long periods.</dd>
+      <dt>Sortino ratio</dt><dd>Like Sharpe, but only counts downside volatility.</dd>
+      <dt>Maximum drawdown</dt><dd>The largest fall from a peak to a later low.</dd>
+      <dt>High-water mark</dt><dd>The fund's highest past value; performance fees are charged only above it.</dd>
+      <dt>Factor</dt><dd>A measurable trait (momentum, value, low volatility…) that explains or predicts returns across many stocks.</dd>
+      <dt>Information coefficient</dt><dd>Correlation between a signal's predictions and what happened; 0.02-0.05 is useful.</dd>
+      <dt>Cointegration</dt><dd>Two prices that wander but are tied together, so the gap between them keeps coming back.</dd>
+      <dt>Z-score</dt><dd>How many standard deviations a value is from its average.</dd>
+      <dt>Half-life</dt><dd>Time for a gap to close halfway.</dd>
+      <dt>Implied volatility</dt><dd>The volatility that makes an option's market price fit the Black-Scholes formula - the market's forecast plus a risk premium.</dd>
+      <dt>Variance risk premium</dt><dd>The typical excess of implied over realised volatility - what option sellers are paid.</dd>
+      <dt>Delta, gamma, vega, theta</dt><dd>An option's sensitivity to the price, to changes in delta, to implied volatility and to the passage of time.</dd>
+      <dt>Value-at-risk (VaR)</dt><dd>A loss level exceeded only in a given share of periods (e.g. 1 month in 20).</dd>
+      <dt>Expected shortfall</dt><dd>The average loss when the VaR level is exceeded.</dd>
+      <dt>Regime</dt><dd>A market state (calm or turbulent) with its own volatility; regimes persist and switch.</dd>
+      <dt>Event study</dt><dd>Measuring how prices reacted around a specific event, net of the market's move.</dd>
+      <dt>Windfall tax</dt><dd>An extra tax on unusually high profits - e.g. India's special duty on domestic crude in July 2022.</dd>
+      <dt>Prime broker</dt><dd>The bank that finances, lends shares to, and clears trades for a hedge fund.</dd>
+    </dl>
+  </article>
+</main>
+<script type="module" src="/assets/js/pages/playbook.js"></script>
+</body>
+</html>

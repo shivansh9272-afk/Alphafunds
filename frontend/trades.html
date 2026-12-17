@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legendary trades · Alphafunds</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/app.css">
+<script src="/assets/vendor/chart.umd.min.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="page-head">
+    <div>
+      <h1>Legendary trades</h1>
+      <div class="sub">The most profitable hedge fund trades of this century, replayed day by day on market prices - then change the timing, size and structure to see what made them work. <span class="sim-banner" id="simNote"></span></div>
+    </div>
+    <div id="regionSeg"></div>
+  </div>
+
+  <section class="explainer">
+    <h2>What the great trades have in common</h2>
+    <p>Almost none of these managers had a crystal ball. What they had was a trade where being right paid many times more than being wrong cost - and the discipline to size it,
+      wait for it and get out. Each replay below shows the bet as the fund's own memo would describe it, then lets you test the four ingredients yourself.</p>
+    <div class="steps">
+      <div class="step"><b>1 · Asymmetry</b>Insurance-like instruments (CDS, out-of-the-money options) cap the loss at a small premium and leave the upside open. Paulson, Ackman and Universa all paid pennies for a dollar of payout.</div>
+      <div class="step"><b>2 · A catalyst</b>Being early is the same as being wrong until something forces the market to reprice: a vote, a central bank, a rate reset, a report.</div>
+      <div class="step"><b>3 · Sizing</b>The same idea can make a fortune or ruin a fund depending on how much is risked. Change the size and the stop-loss and watch the worst point.</div>
+      <div class="step"><b>4 · The exit</b>Most legends got out near the turn - and several gave the profit back later. Slide the exit date past the original one.</div>
+    </div>
+  </section>
+
+  <div class="trade-cards mt" id="cards" aria-label="Trades"></div>
+
+  <div id="detail" class="detail-anchor"></div>
+  <section class="card trade-head mt" id="tradeHead" aria-live="polite"></section>
+
+  <div class="kpis mt" id="tkpis"></div>
+
+  <div class="grid cols-12-8 mt">
+    <section class="card">
+      <div class="card-head"><div><h2>Profit and loss while the trade was on</h2><div class="hint" id="pnlHint"></div></div></div>
+      <div id="pnlLegend"></div>
+      <div class="chart-box mt" style="height:360px"><canvas id="pnlChart" aria-label="Trade profit and loss over time"></canvas></div>
+      <div class="chart-note" id="pnlNote"></div>
+    </section>
+    <section class="card memo" id="memo"></section>
+  </div>
+
+  <section class="card mt">
+    <div class="card-head"><div><h2>Prices around the trade</h2><div class="hint">Each instrument indexed to 100 at the entry · six months either side · dark lines = entry and exit, numbers = the timeline</div></div></div>
+    <div id="ctxLegend"></div>
+    <div class="chart-box mt" style="height:280px"><canvas id="ctxChart" aria-label="Prices around the trade"></canvas></div>
+  </section>
+
+  <div class="section-title" id="whatif"><h2>What if…</h2><span class="sub">Change one thing at a time and compare with the trade as it was made</span></div>
+  <div class="grid cols-2">
+    <section class="card">
+      <div id="controls"></div>
+      <div class="row mt"><button class="btn sm" id="reset" type="button">Reset to the trade as made</button></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><h2>Your version vs the original</h2><div class="hint" id="cmpHint"></div></div></div>
+      <div id="compare"></div>
+    </section>
+  </div>
+
+  <div class="grid cols-2 mt">
+    <section class="card">
+      <div class="card-head"><div><h2>Enter earlier or later</h2><div class="hint" id="entryHint"></div></div></div>
+      <div class="chart-box" style="height:230px"><canvas id="entryChart" aria-label="Return by entry date"></canvas></div>
+      <div class="chart-note">Same holding period, size and stop - only the start date moves (up to a year either way).</div>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><h2>Exit earlier or later</h2><div class="hint" id="exitHint"></div></div></div>
+      <div class="chart-box" style="height:230px"><canvas id="exitChart" aria-label="Return by exit date"></canvas></div>
+      <div class="chart-note">Same entry - the exit moves from the day after entry to up to two years after the original exit.</div>
+    </section>
+  </div>
+
+  <div class="grid cols-12-8 mt">
+    <section class="card flush">
+      <div class="card-head" style="padding:18px 18px 0"><div><h2>Positions</h2><div class="hint" id="legsHint"></div></div></div>
+      <div id="legs"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><h2>Timeline</h2><div class="hint">Profit or loss (share of the fund) on each date</div></div></div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+  </div>
+
+  <div class="section-title"><h2>League table</h2><span class="sub">Every trade, replayed as made - click a row to open it</span></div>
+  <section class="card flush">
+    <div id="league"></div>
+    <div class="table-foot muted small">"Position" = profit on the money put into the trade (the gross exposure, or the option premium). "Fund" = profit as a share of the whole fund at the size shown.
+      Reported figures are what the press and the funds' letters said, for the funds' actual instruments; the replay uses listed proxies where the real instruments have no free price history.</div>
+  </section>
+
+  <details class="explain mt">
+    <summary>How the replay works - and what it can't tell you</summary>
+    <p><b>Underlying positions</b> are bought or sold short at the entry day's close and held to the exit day's close at a fixed size (a share of the fund), with 0.1% of the
+      position as trading cost in and out, and a yearly borrowing fee on shorts where it matters (Adani: 5%). Currencies quoted per dollar (rupees, yen) are measured from a dollar fund's point of view.</p>
+    <p><b>Options</b> are bought with a premium budget, priced and marked every day with Black-Scholes. Volatility comes from VIX or India VIX for indices (at-the-money ≈ 92% of the index) and
+      from recent realised volatility ×1.1 for everything else, raised for far out-of-the-money strikes (the "skew"). Real option prices, especially in a panic, can differ a lot - the replay shows the shape: a small, known cost and a large possible payout.
+      The loss can never exceed the premium.</p>
+    <p><b>Trend following</b> uses the Quant desk's rule (the average of the signs of the 1-, 3- and 12-month returns, 40% ÷ volatility ÷ number of markets per market, rebalanced every Friday).</p>
+    <p><b>The stop-loss</b> closes the trade at the first daily close where the loss reaches the limit (as a share of the fund); real stops can fill worse in a gap.</p>
+    <p><b>Hindsight.</b> These trades are famous because they worked - thousands of similar bets that lost are forgotten (survivorship bias). The timing charts are a reminder of how much luck was in the date.
+      Financing, dividends, taxes and the funds' real leverage are left out. Nothing here is investment advice.</p>
+  </details>
+</main>
+<script type="module" src="/assets/js/pages/trades.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long/Short Equity · Alphafunds</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/app.css">
+<script src="/assets/vendor/chart.umd.min.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="page-head">
+    <div>
+      <h1>Long/Short Equity desk</h1>
+      <div class="sub">Rank the stocks, buy the best, short the worst - and let the market's moves cancel out. <span class="sim-banner" id="simNote"></span></div>
+    </div>
+    <div id="marketSeg"></div>
+  </div>
+
+  <section class="explainer">
+    <h2>How this desk makes money</h2>
+    <p>Every month the desk scores each stock on <b>factors</b> - measurable traits that have historically predicted which stocks do better
+      over the next month. It <b>buys</b> the best-scored stocks and <b>sells short</b> the worst (borrows shares and sells them, hoping to buy
+      them back cheaper), in equal dollar amounts and with the same market sensitivity. When the market crashes, the shorts make up for the
+      longs; when it rallies, the reverse. What is left is the gap between winners and losers: <b>alpha</b>.</p>
+    <div class="steps">
+      <div class="step"><b>Momentum</b>Stocks that rose most over the past year (skipping the latest month) tend to keep outperforming for a while.</div>
+      <div class="step"><b>Value (proxy)</b>Long-term losers tend to be cheap and recover. Real value funds use book value and earnings.</div>
+      <div class="step"><b>Low volatility</b>Calm stocks have historically earned better returns per unit of risk than jumpy ones.</div>
+      <div class="step"><b>Short-term reversal</b>Last month's biggest losers often bounce - an overreaction that fades.</div>
+    </div>
+    <p style="margin-top:10px">The risks: factors stop working when too many funds crowd into them (the 2009 "momentum crash"), shorted stocks can
+      squeeze higher (GameStop, 2021), and borrowing shares costs a fee. That's why the book is diversified, sector- and beta-neutral, and sized by risk.</p>
+  </section>
+
+  <section class="card mt">
+    <div class="card-head"><div><h2>Build the book</h2><div class="hint">Factor weights (negative = bet the other way), book size and neutrality - the backtest reruns as you change them</div></div>
+      <button class="btn sm" id="resetBtn" type="button">Reset</button></div>
+    <div class="sliders" id="weights"></div>
+    <div class="controls mt" id="opts"></div>
+  </section>
+
+  <div class="kpis mt" id="kpis"></div>
+
+  <div class="grid cols-12-8 mt">
+    <section class="card">
+      <div class="card-head"><div><h2>Growth of 1</h2><div class="hint" id="curveHint"></div></div></div>
+      <div id="curveLegend"></div>
+      <div class="chart-box mt" style="height:320px"><canvas id="curveChart" aria-label="Long/short book vs the market"></canvas></div>
+      <div class="chart-note">The long leg and the short leg each rise with the market; the book (longs minus shorts) only keeps their difference. Click a legend item to hide it.</div>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><h2>Where the return came from</h2><div class="hint">Average a year</div></div></div>
+      <div id="decomp"></div>
+    </section>
+  </div>
+
+  <section class="card flush mt">
+    <div class="card-head"><div><h2>Factor research</h2><div class="hint">Does each factor actually predict next month's returns? Measured over every month of history</div></div></div>
+    <div id="research"></div>
+    <div class="table-foot muted small"><b>IC</b> (information coefficient): rank correlation between this month's factor score and next month's return - 0.02 to 0.05 is
+      a useful signal in practice. <b>t-stat</b> above 2: unlikely to be luck. <b>Spread</b>: top 20% minus bottom 20% of stocks, before costs.</div>
+  </section>
+  <section class="card mt">
+    <div class="card-head"><div><h2>Each factor on its own</h2><div class="hint">Growth of 1 in a top-minus-bottom 20% portfolio, before costs</div></div></div>
+    <div id="factorLegend"></div>
+    <div class="chart-box mt" style="height:260px"><canvas id="factorChart" aria-label="Factor long/short spreads"></canvas></div>
+  </section>
+
+  <div class="section-title"><h2>Today's book</h2><span class="sub" id="bookHint"></span></div>
+  <div class="grid cols-2">
+    <section class="card flush"><div class="card-head"><h2>Longs (buy)</h2><span class="pill long" id="longCount"></span></div><div id="longs"></div></section>
+    <section class="card flush"><div class="card-head"><h2>Shorts (sell short)</h2><span class="pill short" id="shortCount"></span></div><div id="shorts"></div></section>
+  </div>
+  <div class="grid cols-2 mt">
+    <section class="card">
+      <div class="card-head"><div><h2>Sector exposure</h2><div class="hint">Net weight per sector (longs minus shorts)</div></div></div>
+      <div id="sectors"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><h2>Year by year</h2><div class="hint">The book vs the market index</div></div></div>
+      <div id="yearLegend"></div>
+      <div class="chart-box mt" style="height:260px"><canvas id="yearChart" aria-label="Calendar year returns"></canvas></div>
+    </section>
+  </div>
+</main>
+<script type="module" src="/assets/js/pages/equity.js"></script>
+</body>
+</html>

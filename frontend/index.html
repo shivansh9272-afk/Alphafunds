@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fund · Alphafunds</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/app.css">
+<script src="/assets/vendor/chart.umd.min.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="page-head">
+    <div>
+      <h1>Alphafunds Capital</h1>
+      <div class="sub">A model multi-strategy hedge fund: four trading desks, one fund, real fees - built from US and Indian market data. <span class="sim-banner" id="simNote"></span></div>
+    </div>
+    <div class="row"><span class="muted small" id="asOf"></span></div>
+  </div>
+
+  <section class="explainer">
+    <h2>How a hedge fund makes money</h2>
+    <p>Investors hand the fund their money. The fund parks it in safe Treasury bills and runs its trading desks on top - mostly
+      <b>market-neutral</b> bets (buy one thing, short a similar thing), so the profit doesn't depend on whether markets rise or fall.
+      The fund keeps a cut: a yearly <b>management fee</b> on the money it runs, and a <b>performance fee</b> on profits above its previous peak.</p>
+    <div class="steps">
+      <div class="step"><b>1 · Cash</b>Capital earns the T-bill rate. Short sales also raise cash, so long/short books are self-financing.</div>
+      <div class="step"><b>2 · Alpha</b>Each desk earns a spread the market doesn't pay for (winners vs losers, gaps closing, trends, insurance premiums).</div>
+      <div class="step"><b>3 · Leverage</b>Small, steady spreads are scaled up with borrowed exposure - which scales the losses too.</div>
+      <div class="step"><b>4 · Fees</b>"2 and 20": 2% of assets a year plus 20% of profits above the high-water mark. This is the manager's revenue.</div>
+    </div>
+  </section>
+
+  <div class="kpis mt" id="kpis"></div>
+
+  <div class="grid cols-12-8 mt">
+    <section class="card">
+      <div class="card-head">
+        <div><h2>Growth of $100</h2><div class="hint">Investors' money after fees vs before fees and vs the markets</div></div>
+        <label class="toggle"><input type="checkbox" id="logScale"> Log scale</label>
+      </div>
+      <div id="navLegend" class="mt"></div>
+      <div class="chart-box" style="height:340px"><canvas id="navChart" aria-label="Fund value over time"></canvas></div>
+      <div class="chart-note" id="navNote"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><h2>Run the fund</h2><div class="hint">Allocate capital, choose leverage and fees - results update as you go</div></div>
+        <button class="btn sm" id="resetBtn" type="button">Reset</button></div>
+      <div id="controls"></div>
+    </section>
+  </div>
+
+  <div class="section-title"><h2>The desks</h2><span class="sub">Each desk is scaled to the same risk (10% volatility a year), the way multi-strategy funds give teams risk budgets</span></div>
+  <div class="desk-cards" id="deskCards"></div>
+
+  <div class="grid cols-2 mt">
+    <section class="card">
+      <div class="card-head"><div><h2>Where the money came from</h2><div class="hint" id="wfHint"></div></div></div>
+      <div id="waterfall"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><h2>The manager's economics</h2><div class="hint">Who earned what</div></div></div>
+      <div id="econ"></div>
+    </section>
+  </div>
+
+  <section class="card mt">
+    <div class="card-head"><div><h2>Profit and loss by year</h2><div class="hint">Dollars earned by each desk and by cash, minus fees - the table below has each year's returns</div></div></div>
+    <div id="yearLegend"></div>
+    <div class="chart-box mt" style="height:300px"><canvas id="yearChart" aria-label="Profit and loss by year and desk"></canvas></div>
+    <div class="mt" id="yearTable"></div>
+  </section>
+
+  <div class="grid cols-2 mt">
+    <section class="card">
+      <div class="card-head"><div><h2>Diversification</h2><div class="hint">Correlation of monthly desk returns - low numbers mean the desks rarely lose together</div></div></div>
+      <div id="corr"></div>
+      <div class="chart-note">1 = always move together, 0 = unrelated, negative = tend to move opposite. Combining unrelated return streams is how a fund gets a steadier result than any single desk.</div>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><h2>Risk</h2><div class="hint">How bad can a month get</div></div></div>
+      <div id="risk"></div>
+    </section>
+  </div>
+</main>
+<script type="module" src="/assets/js/pages/fund.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macro desk · Alphafunds</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/app.css">
+<script src="/assets/vendor/chart.umd.min.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="page-head">
+    <div>
+      <h1>Macro &amp; Commodities desk</h1>
+      <div class="sub">Big forces - oil, wars, interest rates, currencies - and how they ripple through markets. <span class="sim-banner" id="simNote"></span></div>
+    </div>
+  </div>
+
+  <section class="explainer">
+    <h2>How this desk makes money</h2>
+    <p>A macro fund bets on the big picture. It can make a <b>directional</b> call (oil will rise because a war threatens supply) or a
+      <b>relative-value</b> trade that hedges away the general market and keeps only the effect it believes in - for example, buying oil
+      producers and shorting oil users, which profits from an oil spike whether the stock market rises or falls.</p>
+    <p>The edge is not knowing the future. It is turning a few scenarios into probabilities, measuring exactly how each asset reacts
+      (its sensitivity, or "beta"), checking that against history, sizing the bet so no single outcome is fatal, and cutting it quickly
+      when the story changes.</p>
+  </section>
+
+  <div class="section-title"><h2>Cross-asset monitor</h2><span class="sub">What a macro trader checks every morning</span></div>
+  <section class="card flush"><div id="monitor"></div></section>
+
+  <div class="section-title"><h2>Calm or crisis?</h2><span class="sub">A two-state regime model: the probability that each market is in its turbulent state</span></div>
+  <div class="grid cols-3" id="regimes"></div>
+  <div class="grid cols-2 mt">
+    <section class="card">
+      <div class="card-head"><div><h2>US yield curve</h2><div class="hint">10-year minus 3-month Treasury yield, percentage points</div></div><span class="pill" id="curveNow"></span></div>
+      <div class="chart-box" style="height:220px"><canvas id="curveChart" aria-label="US yield curve over time"></canvas></div>
+      <div class="chart-note">Below zero ("inverted"): short-term rates above long-term ones - investors expect rate cuts, historically a warning of recession within 1-2 years.</div>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><h2>What moves together</h2><div class="hint">Correlation of weekly moves over the last year</div></div></div>
+      <div id="corr"></div>
+    </section>
+  </div>
+
+  <div class="section-title" id="oil"><h2>Oil-shock lab</h2><span class="sub">How a crude-oil shock hits oil companies' shares - measured, tested on history, turned into probabilities</span></div>
+  <div class="row" id="marketSeg"></div>
+  <div class="kpis mt" id="oilKpis"></div>
+
+  <section class="card mt">
+    <div class="card-head"><div><h2>Brent crude vs the companies</h2><div class="hint">Weekly closes, rebased to 100 at the start of the period</div></div><div id="rangeSeg"></div></div>
+    <div id="priceLegend"></div>
+    <div class="chart-box mt" style="height:320px"><canvas id="priceChart" aria-label="Brent and oil company prices"></canvas></div>
+  </section>
+
+  <section class="card flush mt">
+    <div class="card-head"><div><h2>Sensitivity to oil ("oil beta")</h2><div class="hint" id="sensHint"></div></div></div>
+    <div id="sens"></div>
+    <div class="table-foot muted small">Oil beta = the stock's average weekly % move per 1% move in Brent (weekly data, last 10 years, Newey-West t-statistics: |t| above 2 is statistically clear).
+      <b>Rises / falls</b>: measured separately for weeks when oil went up and down - state-priced refiners often react more to rises.
+      <b>Pure oil</b>: after removing the stock market's and the currency's moves. <b>If Brent +$10</b>: the expected move from today's price.</div>
+  </section>
+
+  <div class="grid cols-2 mt">
+    <section class="card">
+      <div class="card-head"><div><h2>If Brent rises $10</h2><div class="hint">Expected move of each stock, from its oil beta</div></div></div>
+      <div id="per10"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><h2>Oil beta over time</h2><div class="hint">Rolling 1-year (52-week) beta - sensitivities change with policy and the oil cycle</div></div></div>
+      <div id="rollLegend"></div>
+      <div class="chart-box mt" style="height:250px"><canvas id="rollChart" aria-label="Rolling oil beta"></canvas></div>
+    </section>
+  </div>
+
+  <section class="card flush mt">
+    <div class="card-head"><div><h2>History: past oil shocks</h2><div class="hint">What each stock did after the news - an "event study"</div></div>
+      <div class="row" id="eventCtl"></div></div>
+    <div id="events"></div>
+    <div class="table-foot muted small">Window starts at the close before the news. "vs market" subtracts the index's move over the same days (an abnormal return), which isolates the company's own reaction.</div>
+  </section>
+
+  <div class="section-title" id="sim"><h2>Scenario simulator</h2><span class="sub">Your scenarios and probabilities → each stock's chance of falling or rising</span></div>
+  <section class="card">
+    <div class="card-head"><div><h2>1 · Scenarios</h2><div class="hint">Where Brent ends up at the horizon in each scenario, and what the government might do</div></div>
+      <span class="prob-sum" id="probSum"></span></div>
+    <div class="table-wrap"><table class="data editor" id="scenTable"></table></div>
+    <div class="row mt">
+      <button class="btn sm" id="addScen" type="button">+ Add scenario</button>
+      <button class="btn sm ghost" id="resetScen" type="button">Reset to defaults</button>
+    </div>
+    <div class="controls mt">
+      <div class="field"><label>Horizon</label><div id="horizonSeg"></div></div>
+      <div class="field" id="hitField"><label for="hit">Windfall tax hit to producers</label><input class="input" id="hit" type="number" min="-60" max="0" step="1"></div>
+      <div class="field" id="passField"><label for="pass">Refiners absorb (frozen pump prices)</label><input class="input" id="pass" type="number" min="0" max="150" step="5"></div>
+      <div class="field"><label for="pairLong">Pair trade: buy</label><select class="input" id="pairLong"></select></div>
+      <div class="field"><label for="pairShort">and short</label><select class="input" id="pairShort"></select></div>
+      <button class="btn primary" id="runSim" type="button">Run 20,000 paths</button>
+    </div>
+  </section>
+
+  <div id="simOut"></div>
+
+  <section class="card mt">
+    <div class="card-head"><div><h2>The desk's systematic oil trade</h2><div class="hint" id="stratHint"></div></div></div>
+    <div class="kpis" id="stratKpis"></div>
+    <div class="chart-box mt" style="height:240px"><canvas id="stratChart" aria-label="Systematic oil trade, growth of 1"></canvas></div>
+    <div class="chart-note">Long producers / short oil users when Brent's 12-week trend is up, the reverse when it's down; sized to 10% volatility a year, rebalanced weekly after costs. This is the Macro desk's return stream in the model fund.</div>
+  </section>
+
+  <details class="explain mt">
+    <summary>The models behind this page</summary>
+    <p><b>Oil beta</b> - least-squares regression of weekly stock returns on weekly Brent returns, with Newey-West standard errors (robust to changing volatility).
+      The multi-factor version adds the market index and the currency, so "pure oil" is what's left after the market's and the rupee's moves.</p>
+    <p><b>Regimes</b> - a two-state hidden Markov model (Hamilton's Markov-switching model) fitted by the Baum-Welch algorithm: each state has its own average and volatility, and the states persist.
+      "Next week" = today's probabilities × the estimated transition probabilities.</p>
+    <p><b>Simulator</b> - Monte Carlo with a scenario mixture. Oil drifts to each scenario's target with today's volatility (exponentially weighted) times the scenario's multiplier; the weekly shocks are
+      resampled from real history together with each company's own residual moves that same week (a bootstrap), so fat tails and the companies' co-movement are kept. Policy: a windfall tax cuts producers' value by the
+      chosen amount; frozen pump prices make state-priced refiners absorb a share of crude's rise.</p>
+    <p><b>Limits</b> - betas come from the past and change (see the rolling chart); the scenarios and their probabilities are your judgment; real crises bring moves bigger than most history.</p>
+  </details>
+</main>
+<script type="module" src="/assets/js/pages/macro.js"></script>
+</body>
+</html>
